@@ -171,7 +171,7 @@
     "vite-plugin-dts": "^4.5.0",
     "vite-plugin-svgr": "^4.3.0",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^3.2.4"
+    "vitest": "^4.1.11"
   },
   "resolutions": {
     "vis-timeline": "7.3.6",
