@@ -12,7 +12,7 @@ permissions:
 jobs:
   # ── Java Server Tests ──────────────────────────────────────────────
   server-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: server
@@ -46,7 +46,7 @@ jobs:
 
   # ── Go CLI Tests ─────────────────────────────────────────────────
   cli-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: cli
@@ -78,7 +78,7 @@ jobs:
 
   # ── Python SDK Unit Tests ──────────────────────────────────────────
   python-unit-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: sdk/python
@@ -92,7 +92,7 @@ jobs:
 
   # ── TypeScript SDK Unit Tests ──────────────────────────────────────
   typescript-unit-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: sdk/typescript
@@ -122,7 +122,7 @@ jobs:
   # auto-configuration coverage for AgentConfig/AgentRuntime beans and
   # `agentspan.*` property overrides.
   java-sdk-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: sdk/java
@@ -151,7 +151,7 @@ jobs:
   # project is excluded by name — those run in csharp-e2e against a live
   # server.
   csharp-sdk-tests:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: sdk/csharp
@@ -180,7 +180,7 @@ jobs:
 
   # ── Build Server JAR (shared by e2e jobs) ──────────────────────────
   build-server:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [server-tests]
     steps:
       - uses: actions/checkout@v4
@@ -205,7 +205,7 @@ jobs:
 
   # ── Python E2E Tests ───────────────────────────────────────────────
   python-e2e:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-server, python-unit-tests]
     timeout-minutes: 45
     env:
@@ -282,7 +282,7 @@ jobs:
 
   # ── TypeScript E2E Tests ───────────────────────────────────────────
   typescript-e2e:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-server, typescript-unit-tests]
     timeout-minutes: 45
     env:
@@ -350,7 +350,7 @@ jobs:
 
   # ── Java E2E Tests ─────────────────────────────────────────────────
   java-e2e:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-server, java-sdk-tests]
     timeout-minutes: 45
     env:
@@ -406,7 +406,7 @@ jobs:
   # — same build-server prerequisite, same server-on-:6767 startup,
   # same OPENAI_API_KEY env.
   csharp-e2e:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-server, csharp-sdk-tests]
     timeout-minutes: 45
     env:

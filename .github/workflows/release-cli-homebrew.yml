@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   publish-homebrew:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download release binaries
         env:

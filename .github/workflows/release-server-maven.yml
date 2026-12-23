@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   publish-maven-central:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: maven-central
     defaults:
       run:
@@ -57,7 +57,7 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
 
   publish-github-packages:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # Least privilege: GitHub Packages only needs to write packages with the
     # built-in GITHUB_TOKEN. No Sonatype/signing secrets or protected
     # environment required, so this is a separate job from Maven Central.
