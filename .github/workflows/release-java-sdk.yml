@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   publish-maven-central:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: maven-central
     defaults:
       run:
