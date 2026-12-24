@@ -27,6 +27,6 @@ jobs:
   jira:
     uses: agentspan-ai/github-workflows/.github/workflows/jira-sync.yml@main
     with:
-      runs_on: ubuntu-latest
+      runs_on: self-hosted
       public_repo: true
     secrets: inherit
